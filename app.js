@@ -906,16 +906,15 @@
       grid.style.borderWidth = `${border}px`;
       if (exportOptions.teacherView) {
         const children = Array.from(grid.children);
-        for (let row = data.rows - 1; row >= 0; row -= 1) {
-          children.slice(row * data.cols, (row + 1) * data.cols).forEach((child) => grid.appendChild(child));
-        }
+        // Xoay bố cục 180 độ bằng cách đảo vị trí, không xoay chữ trong ô.
+        children.reverse().forEach((child) => grid.appendChild(child));
         const gridFrame = clone.querySelector('.grid-frame');
         const front = clone.querySelector('.front-of-room');
         if (gridFrame && front) gridFrame.after(front);
         const ruler = clone.querySelector('.grid-ruler');
         const viewport = clone.querySelector('.grid-viewport');
-        if (ruler && viewport) viewport.after(ruler);
-        if (front) { front.style.marginTop = '19px'; front.style.marginBottom = '0'; }
+        if (ruler && viewport) { viewport.after(ruler); ruler.style.flexDirection = 'row-reverse'; }
+        if (front) { front.style.marginTop = '19px'; front.style.marginBottom = '0'; front.style.flexDirection = 'row-reverse'; }
       }
     }
     setAisleLabels(clone, exportOptions.aisleLabel);
